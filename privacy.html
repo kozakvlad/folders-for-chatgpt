@@ -18,30 +18,34 @@
 
 <main class="wrap policy">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: November 15, 2026</p>
+  <p class="updated">Last updated: December 12, 2026</p>
 
   <div class="summary">
-    <p><b>In short:</b> the Folders for ChatGPT extension keeps your folders in your own browser. It does not send your data to us or to anyone else, it has no account, and it contains no analytics, ads or tracking.</p>
+    <p><b>In short:</b> the Folders for ChatGPT extension keeps your folders in your own browser. It does not send your folders or chats to us or to anyone else, it has no account, and it contains no analytics, ads or tracking.</p>
   </div>
 
   <h2>Who we are</h2>
   <p>This policy covers the Folders for ChatGPT browser extension and this website. “We” means the developer of Folders for ChatGPT. For any privacy question, write to <a href="mailto:vladyslavkozak337@gmail.com">vladyslavkozak337@gmail.com</a>.</p>
-  <p>The extension is an independent product. It is not made, endorsed or sponsored by OpenAI.</p>
+  <p>The extension is an independent product. It is not made, endorsed or sponsored by OpenAI, Google, xAI or Anthropic.</p>
 
   <h2>What the extension reads</h2>
   <p>The extension works only on these sites:</p>
   <ul data-sites>
     <li><code>https://chatgpt.com/*</code></li>
+    <li><code>https://gemini.google.com/*</code></li>
+    <li><code>https://grok.com/*</code></li>
+    <li><code>https://claude.ai/*</code></li>
   </ul>
-  <p>On those pages it reads the list of chats in the ChatGPT sidebar: each chat's title and its link. It needs this to show your chats inside folders and, if you choose, to hide filed chats from ChatGPT's own list. It does not read the messages inside your chats, and it does not read any other website.</p>
+  <p>On those pages it reads the list of chats in the site's sidebar: each chat's title and its link. It needs this to show your chats inside folders and, if you choose, to hide filed chats from the site's own list. It does not read the messages inside your chats, and it does not read any other website.</p>
 
   <h2>What the extension stores, and where</h2>
   <p>Everything is saved with the browser's built-in extension storage (<code>chrome.storage.local</code>) on your device:</p>
   <ul>
     <li>the folders you create: their names, colours, order and nesting;</li>
-    <li>for each chat you put in a folder: its title, its link and when you added it;</li>
+    <li>for each chat you put in a folder: its title, its link, which of the sites it is on and when you added it;</li>
     <li>your settings, such as whether filed chats are hidden.</li>
   </ul>
+  <p>The folders are the same on all the sites above, so a chat you file on one of them is listed by its title in your folders on the others. The extension shows that list in a part of the page of its own; it does not send it to any of the sites.</p>
   <p>This data never leaves your browser. We do not run a server that receives it, and we cannot see it.</p>
 
   <h2>Permissions</h2>
@@ -49,10 +53,17 @@
   <ul data-permissions>
     <li><code>storage</code>: to save your folders in your browser, as described above.</li>
   </ul>
+  <p>It may contact only this server:</p>
+  <ul data-hosts>
+    <li><code>https://api.freemius.com/*</code>: to check a license key, as described below.</li>
+  </ul>
+
+  <h2 id="license">License key check</h2>
+  <p>Only if you enter a license key, the extension sends to Freemius (api.freemius.com), the reseller that handles payments: the key, a random identifier created for this browser, and the extension's version number. It then asks Freemius about once a day whether the key is still active. Nothing else is sent: never your folders, chat titles, links or anything you type to an assistant. Freemius' own privacy policy covers payments and the data you give at checkout.</p>
 
   <h2>What the extension does not do</h2>
   <ul>
-    <li>It makes no network requests of its own and sends no data to us or to third parties.</li>
+    <li>It makes no network requests other than the license key check above, and sends your folders and chats to no one.</li>
     <li>It has no account, no sign-in and no cookies.</li>
     <li>It contains no analytics, advertising or tracking code, and it does not load code from the internet.</li>
     <li>It does not sell, rent or share your data, and it does not use it for advertising, credit decisions or any purpose other than showing your folders.</li>
@@ -80,7 +91,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <p><a href="index.html">Folders for ChatGPT</a> · Not affiliated with OpenAI. ChatGPT is a trademark of OpenAI.</p>
+    <p><a href="index.html">Folders for ChatGPT</a> · Not affiliated with OpenAI, Google, xAI or Anthropic, whose product names are their trademarks.</p>
   </div>
 </footer>
 </body>
