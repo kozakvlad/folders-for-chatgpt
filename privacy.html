@@ -18,10 +18,10 @@
 
 <main class="wrap policy">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: December 12, 2026</p>
+  <p class="updated">Last updated: December 13, 2026</p>
 
   <div class="summary">
-    <p><b>In short:</b> the Folders for ChatGPT extension keeps your folders in your own browser. It does not send your folders or chats to us or to anyone else, it has no account, and it contains no analytics, ads or tracking.</p>
+    <p><b>In short:</b> the Folders for ChatGPT extension keeps your folders in your own browser. It does not send your folders or chats to us or to anyone else, it has no account, and it contains no analytics, ads or tracking. Only when you click “Continue in another AI” does it read the open chat's messages locally to carry them to the new assistant tab. The only things it ever sends over the internet are about your license, and only if you buy Folders Pro or enter a license key.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -36,51 +36,55 @@
     <li><code>https://grok.com/*</code></li>
     <li><code>https://claude.ai/*</code></li>
   </ul>
-  <p>On those pages it reads the list of chats in the site's sidebar: each chat's title and its link. It needs this to show your chats inside folders and, if you choose, to hide filed chats from the site's own list. It does not read the messages inside your chats, and it does not read any other website.</p>
+  <p>On those pages it reads the list of chats in the site's sidebar: each chat's title and its link. For the chat you have open it also reads the page's address and title. It needs this to show your chats inside folders and to hide filed chats from the site's own list (you can turn the hiding off). It does not read the messages inside your chats while you browse. Only when you choose “Continue in another AI” does it read the messages shown in the open chat locally, in order to pre-fill a new chat (or attach a local Markdown file) on the assistant you chose. It does not read any other website.</p>
 
   <h2>What the extension stores, and where</h2>
   <p>Everything is saved with the browser's built-in extension storage (<code>chrome.storage.local</code>) on your device:</p>
   <ul>
     <li>the folders you create: their names, colours, order and nesting;</li>
     <li>for each chat you put in a folder: its title, its link, which of the sites it is on and when you added it;</li>
-    <li>your settings, such as whether filed chats are hidden.</li>
+    <li>your settings: whether filed chats are hidden, which folders are open or closed, and how many free cross-assistant transfers you have used;</li>
+    <li>temporarily, only while you hand off a chat with “Continue in another AI”: the formatted conversation and target site in <code>chrome.storage.local</code>, deleted as soon as the new assistant tab receives it (or at most after 2 minutes);</li>
+    <li>only if you buy Folders Pro or enter a license key: the key, a random identifier created for this browser, the activation number Freemius returns, the date the key is paid until and the time of the last check.</li>
   </ul>
   <p>The folders are the same on all the sites above, so a chat you file on one of them is listed by its title in your folders on the others. The extension shows that list in a part of the page of its own; it does not send it to any of the sites.</p>
   <p>Because that part is drawn inside the site's page, the site's own scripts could technically read what is shown there while it is open, including the titles of chats you filed from the other assistants. The extension never sends this list to any site itself.</p>
-  <p>This data never leaves your browser. We do not run a server that receives it, and we cannot see it.</p>
+  <p>Your folders, chat titles and links never leave your browser. We do not run a server that receives them, and we cannot see them. The license details go only to Freemius and, right after a purchase, to our activation server, as described below.</p>
 
   <h2>Permissions</h2>
   <p>The extension asks for these browser permissions:</p>
   <ul data-permissions>
     <li><code>storage</code>: to save your folders in your browser, as described above.</li>
   </ul>
-  <p>It may contact only this server:</p>
+  <p>It may contact only these servers:</p>
   <ul data-hosts>
     <li><code>https://api.freemius.com/*</code>: to check a license key, as described below.</li>
+    <li data-server><code>https://folders-pro.folders-app.workers.dev/*</code>: our activation server, only right after you buy Folders Pro, as described below.</li>
   </ul>
 
   <h2 id="license">License key check</h2>
-  <p>Only if you enter a license key, the extension contacts Freemius (api.freemius.com), the reseller that sells Folders Pro. It sends the key, a random identifier created for this browser and the extension's version number, and then asks about once a day whether the key is still active. Like any connection on the internet, these requests also reveal your IP address and basic browser information to Freemius. Nothing else is sent: never your folders, chat titles, links or anything you type to an assistant.</p>
-  <p>When you buy Folders Pro, you pay on Freemius' own checkout page. Freemius is the merchant of record: it collects your name, email and payment details, sends the license key, and handles invoices, taxes and refunds under its own privacy policy. We receive from Freemius only what we need to provide and support your subscription: your email, the plan, the license status and the number of activations.</p>
+  <p>Only if you buy Folders Pro or enter a license key, the extension sends to Freemius (api.freemius.com), the reseller that handles payments: the key, a random identifier created for this browser, the label “Chrome” and the extension's version number. While you use the extension, it then asks Freemius at most once a day whether the key is still active, sending the key, the same identifier and the activation number. It never sends your folders, chat titles, links or anything you type to an assistant. As with any internet request, Freemius also sees your IP address and basic browser information.</p>
+  <p>Buying happens on Freemius' own checkout page, which opens in a new tab only when you press the buy button. <a href="https://freemius.com/privacy/">Freemius' privacy policy</a> covers payments and the data you give there. As the seller of the product we receive from Freemius your email address and the details of your order and license, and use them only to provide the subscription and support. Freemius is the merchant of record: it collects your name, email and payment details, sends the license key, and handles invoices, taxes and refunds.</p>
+  <p>After you pay, Freemius sends you back to a page on our activation server, which runs on Cloudflare. The address of that page carries your order details: your email address, the numbers of your order, plan and license, the amount and the currency. The extension sends this address to the same server once; the server checks with Freemius that the purchase is real and returns your license key, so that Folders Pro turns on without typing it. The server stores none of this. Cloudflare, as our hosting provider, also sees your IP address while it handles the request. The extension can read the address of a tab only on this server, not on any other site.</p>
 
   <h2>Why we use your data</h2>
-  <p>We use the license key, the browser identifier and the purchase details only to activate and check your Folders Pro subscription and to answer your support requests. The legal basis is the performance of our contract with you (Article 6(1)(b) GDPR) and, for invoices and tax records, our legal obligations (Article 6(1)(c) GDPR). Your folders never reach us, so we process no data about them.</p>
+  <p>We use the license key, the browser identifier and the purchase details only to activate and check your Folders Pro license and to answer your support requests. The legal basis is the performance of our contract with you (Article 6(1)(b) GDPR) and, for invoices and tax records, our legal obligations (Article 6(1)(c) GDPR). Your folders never reach us, so we process no data about them.</p>
 
   <h2>How long we keep it</h2>
-  <p>Data stored by the extension stays in your browser until you delete it or remove the extension. Subscription records are kept while your subscription is active and afterwards for as long as tax and accounting laws require. Support emails are deleted within 2 years after the conversation ends.</p>
+  <p>Data stored by the extension stays in your browser until you delete it or remove the extension. Purchase records are kept while your license is active and afterwards for as long as tax and accounting laws require. Support emails are deleted within 2 years after the conversation ends.</p>
 
   <h2>International transfers</h2>
-  <p>Freemius processes subscription data outside the European Economic Area. Where the GDPR requires it, such transfers rely on safeguards such as the European Commission's Standard Contractual Clauses.</p>
+  <p>Freemius processes purchase data outside the European Economic Area. Where the GDPR requires it, such transfers rely on safeguards such as the European Commission's Standard Contractual Clauses.</p>
 
   <h2>Your rights</h2>
   <p>If you are in the European Economic Area, the UK or Switzerland, you can ask us for a copy of the personal data we hold about you, to correct or delete it, to restrict or object to its use, or to receive it in a portable form. Write to <a href="mailto:kozakvladyslav@gmail.com">kozakvladyslav@gmail.com</a>; we answer within one month. You can also complain to the data protection authority of the country where you live.</p>
 
   <h2>What the extension does not do</h2>
   <ul>
-    <li>It makes no network requests other than the license key check above, and sends your folders and chats to no one. The buttons to buy Folders Pro and to manage your subscription only open Freemius' pages in a new tab.</li>
+    <li>It makes no network requests other than the license requests described above, and sends your folders and chats to no one. The buttons to buy Folders Pro and to manage your license only open Freemius' pages in a new tab.</li>
     <li>It has no account, no sign-in and no cookies.</li>
     <li>It contains no analytics, advertising or tracking code, and it does not load code from the internet.</li>
-    <li>It does not sell, rent or share your data, and it does not use it for advertising, credit decisions or any purpose other than showing your folders.</li>
+    <li>It does not sell or rent your data. It shares nothing except the license requests described above, and uses your data only to show your folders and to check your license, never for advertising or credit decisions.</li>
   </ul>
   <p>The use of information received from Chrome APIs complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 
@@ -88,7 +92,7 @@
   <p>When you choose “Export backup”, the extension saves a file with your folders to your device. When you choose “Import backup”, it reads a file you pick. These files stay wherever you put them; we never receive them.</p>
 
   <h2>Deleting your data</h2>
-  <p>You can delete folders inside the extension at any time. Removing the extension from your browser deletes all of its stored data.</p>
+  <p>You can delete folders inside the extension at any time. Removing the extension from your browser deletes all of its stored data. Backup files you exported stay where you saved them, and Freemius keeps its own records of orders and licenses.</p>
 
   <h2>This website</h2>
   <p>This website has no cookies, no analytics and no forms, and it loads nothing from other websites. Like any website, the company that hosts it may keep standard technical logs (such as IP address, browser type and time of visit) to deliver and protect the site.</p>
